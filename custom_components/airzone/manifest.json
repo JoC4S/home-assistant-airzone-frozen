@@ -1,11 +1,17 @@
 {
   "domain": "airzone",
   "name": "Airzone",
+  "categories": [
+    "climate.heat_pumps_air_conditioning"
+  ],
   "codeowners": [
-    "@JoC4S"
+    "@JoC4S",
+    "@Noltari"
   ],
   "config_flow": true,
-  "dependencies": [],
+  "connectivity": [
+    "network"
+  ],
   "dhcp": [
     {
       "macaddress": "E84F25*"
@@ -13,6 +19,7 @@
   ],
   "documentation": "https://github.com/JoC4S/home-assistant-airzone-frozen",
   "integration_type": "hub",
+  "issue_tracker": "https://github.com/JoC4S/home-assistant-airzone-frozen/issues",
   "iot_class": "local_polling",
   "loggers": [
     "aioairzone"
