@@ -1,14 +1,14 @@
 # Upstream source and versions
 
-## Home Assistant integration
+## Exact Home Assistant version
+
+The user's installed Home Assistant Core version is **2026.11.3**. This candidate uses the exact official Core tag `2026.11.3`, not an approximate release.
 
 - Upstream repository: https://github.com/home-assistant/core
 - Source path: `homeassistant/components/airzone/`
-- Source tag used in this candidate: `2026.11.3`
+- Source tag: `2026.11.3`
 - Source commit: `92da9f154079459b9e547126f9bd9fce726de16a`
-- Integration manifest in upstream: `requirements: ["aioairzone==1.0.5"]`
-
-The GitHub repository does not expose a `2026.11.4` tag in its release/tag listing at the time this candidate was assembled. The available November stable tag used for this candidate is `2026.11.3`. Confirm the user's exact Core version from Settings > About before installing.
+- Upstream integration manifest requirement: `aioairzone==1.0.5`
 
 ## Python client
 
@@ -17,6 +17,6 @@ The GitHub repository does not expose a `2026.11.4` tag in its release/tag listi
 - Exact manifest requirement: `aioairzone==1.0.5`
 - The `aioairzone 1.0.5` project metadata declares `aiohttp` as its runtime dependency.
 
-## Licensing
+## Licensing and attribution
 
-The Home Assistant Core integration source is redistributed under Apache License 2.0; see [LICENSE](LICENSE). The client library is separately maintained by Noltari and is installed as a dependency rather than copied into this repository.
+The Home Assistant Core integration source is redistributed under Apache License 2.0; see [LICENSE](LICENSE). Original Home Assistant and Airzone library attribution should be retained. The Airzone client library is installed as a pinned dependency and is not copied into this repository.
