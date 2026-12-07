@@ -1,0 +1,24 @@
+{
+  "domain": "airzone",
+  "name": "Airzone",
+  "codeowners": [
+    "@JoC4S"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "dhcp": [
+    {
+      "macaddress": "E84F25*"
+    }
+  ],
+  "documentation": "https://github.com/JoC4S/home-assistant-airzone-frozen",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "loggers": [
+    "aioairzone"
+  ],
+  "requirements": [
+    "aioairzone==1.0.5"
+  ],
+  "version": "1.0.0"
+}
