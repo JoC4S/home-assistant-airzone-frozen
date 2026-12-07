@@ -20,7 +20,7 @@ The integration is copied into `custom_components/airzone/` without changing its
 - The package's `py.typed` marker is retained.
 - The original Apache-2.0 license is included as `custom_components/airzone/vendor/aioairzone_frozen/LICENSE`.
 
-The vendored client imports `aiohttp` and `packaging`. These are supplied by the Home Assistant Core runtime rather than installed as a separate copy for Airzone. The upstream library's own `aiohttp` dependency is therefore satisfied by Home Assistant's shared runtime. Home Assistant Core 2026.11.3 also includes `packaging` in its package constraints.
+The vendored client imports `aiohttp` and `packaging`. These are supplied by the Home Assistant Core runtime rather than installed as a separate copy for Airzone. The upstream library's own `aiohttp` dependency is therefore satisfied by Home Assistant's shared runtime. Home Assistant Core 2026.11.3 also includes `packaging` in its package constraints. Separately, the integration's unchanged `config_flow.py` imports `probatio` for schema validation; Core 2026.11.3 includes `probatio` in its package constraints. These shared runtime packages are not privately frozen here.
 
 ## Licensing and attribution
 
