@@ -1,34 +1,53 @@
-# Airzone Frozen
+# Airzone: integración congelada
 
-Custom Home Assistant integration based on the official Airzone integration from Home Assistant Core **2026.11.3**.
+Integración personalizada de Home Assistant basada en la integración oficial Airzone incluida en Home Assistant Core **2026.11.3**.
 
-> **Candidate build — do not install on the production Home Assistant yet.**
+> **Versión candidata: no instalar todavía en el Home Assistant de producción.**
 >
-> This candidate is intended for controlled testing with an Airzone WebServer running firmware 4.23 and Local API 1.80. It has not yet been validated on that hardware or across later Home Assistant Core releases.
+> Esta versión está preparada para realizar pruebas controladas con un Airzone WebServer con firmware 4.23 y Local API 1.80. Todavía no se ha validado en ese equipo ni se ha probado con versiones posteriores de Home Assistant Core.
 
-## Frozen components
+## Componentes congelados
 
-- Integration domain: `airzone`, intentionally unchanged.
-- Integration source snapshot: Home Assistant Core 2026.11.3.
-- Airzone client source: vendored `aioairzone 1.0.5` under `custom_components.airzone.vendor.aioairzone_frozen`.
-- The global Python package `aioairzone` is not declared in `requirements` and is not used by this integration.
-- Shared runtime dependencies: Home Assistant-managed `aiohttp` and `packaging` for the vendored client, plus `probatio` for the unchanged config-flow schema validation.
-- Airzone WebServer firmware and Local API are not modified.
+- Dominio de la integración: `airzone`. Se mantiene sin cambios.
+- Código de la integración: copia de Home Assistant Core 2026.11.3.
+- Biblioteca cliente Airzone: código fuente de `aioairzone 1.0.5`, incluido dentro del repositorio en el espacio privado `custom_components.airzone.vendor.aioairzone_frozen`.
+- El paquete global de Python `aioairzone` no se declara en `requirements` y la integración no lo importa.
+- Dependencias compartidas: Home Assistant proporciona y gestiona `aiohttp`, `packaging` y `probatio`.
+- Esta integración no modifica el firmware del WebServer ni la versión de su API local.
 
-## Why the client is vendored
+## Motivo de incluir aioairzone dentro de la integración
 
-Home Assistant Core releases may require a newer global `aioairzone`. This integration therefore includes the 1.0.5 Python source under a private namespace, and its modules import that copy directly. A Core dependency update cannot replace the vendored Airzone client.
+Las futuras versiones de Home Assistant Core pueden requerir una versión global de `aioairzone` distinta de la 1.0.5. Para evitar que esa actualización sustituya la biblioteca utilizada por esta integración, se incluye el código de la versión 1.0.5 bajo un espacio de nombres Python privado.
 
-The client still uses shared packages supplied and managed by Home Assistant, including `aiohttp` and `packaging`. The integration's config flow also uses Home Assistant's shared `probatio` package. Future changes to these packages or to Home Assistant internal APIs may still affect compatibility.
+Los módulos de la integración importan esa copia privada. De esta forma, una actualización de la dependencia global de Home Assistant no cambia el código de cliente Airzone utilizado aquí.
 
-## Installation status
+La biblioteca privada sigue utilizando paquetes compartidos que administra Home Assistant, entre ellos `aiohttp` y `packaging`. El flujo de configuración de la integración también utiliza `probatio`. Si Home Assistant cambia estas dependencias compartidas o sus interfaces internas, podría ser necesario comprobar o adaptar la compatibilidad.
 
-Do not install this candidate on the production system yet. First make a full Home Assistant backup and test on a separate instance. The custom integration intentionally uses the same `airzone` domain as the built-in integration and is designed to override it.
+## Estado de instalación
 
-## Branding
+**No instalar todavía en el servidor principal.**
 
-A local integration icon is provided at `custom_components/airzone/brand/icon.png`, following the Home Assistant custom-integration branding layout.
+Antes de sustituir la integración oficial:
 
-## Source and attribution
+1. Crear una copia de seguridad completa de Home Assistant.
+2. Probar esta integración en una instalación independiente.
+3. Verificar que la entrada de configuración existente se conserva.
+4. Comprobar que no aparecen entidades duplicadas y que se mantienen los `entity_id`.
+5. Verificar sensores, controles de climatización, selectores e interruptores.
+6. Probar una actualización de Home Assistant Core en la instalación de pruebas.
 
-See [UPSTREAM.md](UPSTREAM.md). The vendored aioairzone source retains its upstream Apache 2.0 license in its package directory.
+La integración personalizada conserva deliberadamente el dominio `airzone` para sustituir a la integración incorporada. La sustitución todavía no se ha probado en una instalación real.
+
+## Conectividad y firmware
+
+La comunicación está diseñada para continuar utilizando la API local del WebServer Airzone. Este proyecto no añade comunicación cloud, MQTT ni servicios externos para controlar el equipo. Tampoco requiere actualizar el firmware del WebServer.
+
+## Identidad visual
+
+El icono de la integración se encuentra en `custom_components/airzone/brand/icon.png`, siguiendo la estructura de marca de las integraciones personalizadas de Home Assistant.
+
+## Código de origen y licencias
+
+La procedencia de la integración y de la biblioteca cliente se documenta en [UPSTREAM.md](UPSTREAM.md). La copia de `aioairzone` conserva su licencia Apache 2.0 original en el directorio de la biblioteca.
+
+Consulta [LICENCIA.md](LICENCIA.md) para ver un resumen en español de las licencias y atribuciones.
