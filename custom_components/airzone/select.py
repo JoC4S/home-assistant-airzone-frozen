@@ -4,14 +4,14 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Final, override
 
-from aioairzone.common import (
+from .vendor.aioairzone_frozen.common import (
     AirzoneStages,
     GrilleAngle,
     OperationMode,
     QAdapt,
     SleepTimeout,
 )
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.const import (
     API_COLD_ANGLE,
     API_HEAT_ANGLE,
     API_HEAT_STAGE,

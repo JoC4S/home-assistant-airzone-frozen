@@ -2,7 +2,7 @@
 
 from typing import Final
 
-from aioairzone.common import TemperatureUnit
+from .vendor.aioairzone_frozen.common import TemperatureUnit
 
 from homeassistant.const import UnitOfTemperature
 

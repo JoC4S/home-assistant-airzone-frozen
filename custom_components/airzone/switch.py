@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Any, Final, override
 
-from aioairzone.const import API_ON, AZD_ON, AZD_ZONES
+from .vendor.aioairzone_frozen.const import API_ON, AZD_ON, AZD_ZONES
 
 from homeassistant.components.switch import (
     SwitchDeviceClass,

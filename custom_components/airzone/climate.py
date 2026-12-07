@@ -2,8 +2,8 @@
 
 from typing import Any, Final, override
 
-from aioairzone.common import OperationAction, OperationMode
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.common import OperationAction, OperationMode
+from .vendor.aioairzone_frozen.const import (
     API_COOL_SET_POINT,
     API_HEAT_SET_POINT,
     API_MODE,

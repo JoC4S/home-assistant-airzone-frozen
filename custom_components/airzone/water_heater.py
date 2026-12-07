@@ -2,8 +2,8 @@
 
 from typing import Any, Final, override
 
-from aioairzone.common import HotWaterOperation
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.common import HotWaterOperation
+from .vendor.aioairzone_frozen.const import (
     API_ACS_ON,
     API_ACS_POWER_MODE,
     API_ACS_SET_POINT,

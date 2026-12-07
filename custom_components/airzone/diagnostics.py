@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from aioairzone.const import API_MAC, AZD_MAC
+from .vendor.aioairzone_frozen.const import API_MAC, AZD_MAC
 
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_UNIQUE_ID

@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Any, Final, override
 
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.const import (
     AZD_AIR_DEMAND,
     AZD_BATTERY_LOW,
     AZD_ERRORS,

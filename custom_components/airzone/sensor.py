@@ -2,7 +2,7 @@
 
 from typing import Any, Final, override
 
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.const import (
     AZD_HOT_WATER,
     AZD_HUMIDITY,
     AZD_TEMP,

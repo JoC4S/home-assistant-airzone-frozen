@@ -3,7 +3,7 @@
 import logging
 from typing import Any
 
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.const import (
     AZD_FIRMWARE,
     AZD_FULL_NAME,
     AZD_HOT_WATER,
@@ -15,7 +15,7 @@ from aioairzone.const import (
     AZD_WEBSERVER,
     DEFAULT_SYSTEM_ID,
 )
-from aioairzone.localapi import AirzoneLocalApi, ConnectionOptions
+from .vendor.aioairzone_frozen.localapi import AirzoneLocalApi, ConnectionOptions
 
 from homeassistant.const import CONF_HOST, CONF_ID, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant, callback

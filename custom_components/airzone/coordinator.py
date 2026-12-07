@@ -5,8 +5,8 @@ from datetime import timedelta
 import logging
 from typing import Any, override
 
-from aioairzone.exceptions import AirzoneError
-from aioairzone.localapi import AirzoneLocalApi
+from .vendor.aioairzone_frozen.exceptions import AirzoneError
+from .vendor.aioairzone_frozen.localapi import AirzoneLocalApi
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant

@@ -3,7 +3,7 @@
 import logging
 from typing import Any, override
 
-from aioairzone.const import (
+from .vendor.aioairzone_frozen.const import (
     API_SYSTEM_ID,
     API_ZONE_ID,
     AZD_AVAILABLE,
@@ -21,7 +21,7 @@ from aioairzone.const import (
     AZD_WEBSERVER,
     AZD_ZONES,
 )
-from aioairzone.exceptions import AirzoneError
+from .vendor.aioairzone_frozen.exceptions import AirzoneError
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import HomeAssistantError

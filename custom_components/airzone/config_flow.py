@@ -3,9 +3,9 @@
 import logging
 from typing import Any, override
 
-from aioairzone.const import DEFAULT_PORT, DEFAULT_SYSTEM_ID
-from aioairzone.exceptions import AirzoneError, InvalidSystem
-from aioairzone.localapi import AirzoneLocalApi, ConnectionOptions
+from .vendor.aioairzone_frozen.const import DEFAULT_PORT, DEFAULT_SYSTEM_ID
+from .vendor.aioairzone_frozen.exceptions import AirzoneError, InvalidSystem
+from .vendor.aioairzone_frozen.localapi import AirzoneLocalApi, ConnectionOptions
 import probatio
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
