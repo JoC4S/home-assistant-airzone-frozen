@@ -1,28 +1,34 @@
 # Airzone Frozen
 
-Custom HACS integration based on the official Airzone integration from Home Assistant Core **2026.11.3**.
+Custom Home Assistant integration based on the official Airzone integration from Home Assistant Core **2026.11.3**.
 
 > **Candidate build — do not install on the production Home Assistant yet.**
 >
-> This repository is being prepared for a controlled test against an Airzone WebServer with firmware 4.23 and Local API 1.80. It has not yet been validated on that hardware or across later Home Assistant Core releases.
+> This candidate is intended for controlled testing with an Airzone WebServer running firmware 4.23 and Local API 1.80. It has not yet been validated on that hardware or across later Home Assistant Core releases.
 
 ## Frozen components
 
-- Integration domain: `airzone`, intentionally unchanged to retain the built-in integration's config-entry and entity identity.
+- Integration domain: `airzone`, intentionally unchanged.
 - Integration source snapshot: Home Assistant Core 2026.11.3.
-- Airzone client library: `aioairzone==1.0.5` (exact requirement in `manifest.json`).
-- Airzone WebServer firmware/API: not modified by this repository.
+- Airzone client source: vendored `aioairzone 1.0.5` under `custom_components.airzone.vendor.aioairzone_frozen`.
+- The global Python package `aioairzone` is not declared in `requirements` and is not used by this integration.
+- Shared runtime dependencies: Home Assistant-managed `aiohttp` and `packaging`.
+- Airzone WebServer firmware and Local API are not modified.
 
-## What is and is not frozen
+## Why the client is vendored
 
-The integration source and the `aioairzone` Python distribution are pinned by this repository. `aioairzone 1.0.5` declares `aiohttp` as a dependency; Home Assistant also uses `aiohttp` itself. Therefore `aiohttp` remains part of Home Assistant's shared Python runtime and is managed by Home Assistant Core, not privately vendored or independently pinned here.
+Home Assistant Core releases may require a newer global `aioairzone`. This integration therefore includes the 1.0.5 Python source under a private namespace, and its modules import that copy directly. A Core dependency update cannot replace the vendored Airzone client.
 
-A future Home Assistant Core release may change internal APIs or shared libraries. This custom integration can therefore require compatibility work in a future release, even though its own source and `aioairzone` version remain unchanged.
+The client still uses shared packages supplied and managed by Home Assistant, including `aiohttp` and `packaging`. Future changes to those packages or to Home Assistant internal APIs may still affect compatibility.
 
 ## Installation status
 
-Do not install this candidate on the production system yet. First make a full Home Assistant backup and test on a separate instance where possible. Installing a custom integration with the same domain as a built-in integration causes it to override the built-in one.
+Do not install this candidate on the production system yet. First make a full Home Assistant backup and test on a separate instance. The custom integration intentionally uses the same `airzone` domain as the built-in integration and is designed to override it.
+
+## Branding
+
+A local integration icon is provided at `custom_components/airzone/brand/icon.png`, following the Home Assistant custom-integration branding layout.
 
 ## Source and attribution
 
-See [UPSTREAM.md](UPSTREAM.md) for the exact upstream source reference and licensing. This is an independently maintained community copy. It is not affiliated with or endorsed by Home Assistant or Airzone.
+See [UPSTREAM.md](UPSTREAM.md). The vendored aioairzone source retains its upstream Apache 2.0 license in its package directory.
